@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperSomething Build Steps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#12161a; --panel:#171c21; --panel2:#1b2126; --rule:#262e35;
+         --fg:#e7ecf0; --mute:#8b98a4; --up:#6fa8dc; --low:#e0b341; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink);color:var(--fg);
+    font-family:'Archivo',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 16px 72px}
+  .eyebrow{font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase;
+    letter-spacing:.18em;font-size:11px;color:var(--mute);margin:0}
+  .eyebrow a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+  h1{font-weight:800;font-size:clamp(25px,6vw,40px);line-height:1.03;letter-spacing:-.02em;margin:10px 0 14px}
+  .lede{max-width:64ch;color:#b9c4cd;font-size:15px;line-height:1.55;margin:0 0 26px}
+  h2{font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.16em;
+    font-size:12px;color:var(--mute);margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:0}
+  .m{border-left:2px solid #2f3a43;padding-left:10px}
+  .m dt{font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+    font-size:10.5px;color:var(--mute);margin:0 0 3px}
+  .m dd{margin:0;font-family:'JetBrains Mono',monospace;font-size:16px}
+  .m dd small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;min-width:640px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;
+    font-size:13px;line-height:1.45}
+  th{font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+    font-size:10.5px;color:var(--mute)}
+  td.why{color:var(--mute);font-size:12px}
+  td.price,th.price{text-align:right;white-space:nowrap;font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;font-variant-numeric:tabular-nums}
+  tr.total td{border-bottom:1px solid #39434c;color:var(--fg);font-weight:600}
+  tbody tr:hover td{background:var(--panel2)}
+  a{color:var(--up);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .flag{color:var(--low)}
+  .tag{font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:10px;letter-spacing:.08em;
+    text-transform:uppercase;border:1px solid currentColor;border-radius:2px;padding:1px 5px;margin-left:6px;
+    white-space:nowrap}
+
+  ul{padding-left:18px;margin:0}
+  li{margin:0 0 11px;font-size:14px;line-height:1.55;color:#b9c4cd;max-width:72ch}
+  li b{color:var(--fg);font-weight:600}
+  .note{font-size:12px;color:var(--mute);line-height:1.65;margin-top:24px;max-width:72ch}
+  .note b{color:#b9c4cd}
+  .hero{margin:0 0 8px;border:1px solid var(--rule);border-radius:2px;overflow:hidden;background:var(--panel)}
+  .hero img{display:block;width:100%;height:auto}
+  .hero figcaption{padding:8px 10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--mute)}
+  .sitenav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px;padding:0 0 12px;border-bottom:1px solid var(--rule);
+    font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px}
+  .sitenav a{color:var(--mute);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+  .sitenav a:hover{color:var(--fg)}
+  .sitenav a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--up)}
+  .step{border-top:1px solid var(--rule);padding:18px 0 6px}
+  .step h3{font-weight:600;font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
+  .step h3 span{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute);margin-right:10px}
+  .meta{font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.7;color:var(--mute);margin:0 0 10px;max-width:80ch}
+  .meta b{color:var(--fg);font-weight:400}
+  .who{font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid currentColor;border-radius:2px;padding:1px 5px;white-space:nowrap}
+  .have{color:#7fbf8e}.soon{color:var(--up)}.shop{color:#c79bd6}
+  td.num{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  li.oops{color:var(--low)}
+  .vid{font-size:13px;line-height:1.7;margin:0 0 10px;color:var(--mute)}
+  .vid a::before{content:'▶ ';font-size:10px}
+  .vid span{font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="sitenav" aria-label="Pages"><a href="index.html">Build</a><a href="build.html" aria-current="page">Steps</a><a href="sklar.html">Dial-in</a><a href="shortlist.html">Shortlist</a></nav>
+  <p class="eyebrow">Sklar SuperSomething V2 · M-L · assembly</p>
+  <h1>Build steps</h1>
+  <p class="lede">Eighteen steps, in the order that works: crank and cassette before the derailleur, steerer cut last. Each step lists its tools, its torque, a video where there is a good one, and the mistake that is easy to make. Figures are SRAM's, Zipp's and Sklar's own, researched 2 Dec 2026.</p>
+
+  <h2>Tools</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Tool</th><th>For</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Park PCS-9.3 workstand</td><td class="why">everything</td><td><span class="who have">ordered</span></td></tr>
+      <tr><td>Wera Safe-Torque Speed</td><td class="why">stem, levers, calipers, collar, saddle</td><td><span class="who soon">3 Dec</span></td></tr>
+      <tr><td>Vanpo torque wrench, 5–60 N·m</td><td class="why">BB, crank, cassette, rotors, derailleur, pedals</td><td><span class="who soon">3 Dec</span></td></tr>
+      <tr><td>Park BBT-79.3</td><td class="why">BB cups</td><td><span class="who soon">3 Dec</span></td></tr>
+      <tr><td>Hose cutter</td><td class="why">hoses, only if cut</td><td><span class="who soon">3 Dec</span></td></tr>
+      <tr><td>SRAM Standard DOT bleed kit</td><td class="why">bleed, only if a hose is cut</td><td><span class="who soon">10 Dec</span></td></tr>
+      <tr><td>Cassette tool, hex set, chain tool, 8 mm hex socket, mallet</td><td class="why">cassette, rotors, chain, crank, pedals</td><td><span class="who have">yours</span></td></tr>
+      <tr><td>Saw guide, hacksaw, files, star-nut setter</td><td class="why">steerer</td><td><span class="who have">yours</span></td></tr>
+      <tr><td>Valve core tool, pump</td><td class="why">tyres</td><td><span class="who have">yours</span></td></tr>
+      <tr><td>Headset press, crown race setter</td><td class="why">headset</td><td><span class="who shop">Guten Biken</span></td></tr>
+      <tr><td>SRAM barb + olive kit 11.5018.061.000</td><td class="why">one per hose end cut</td><td><span class="who flag">check the box</span></td></tr>
+      <tr><td>Grease, friction paste, isopropyl, gloves</td><td class="why">throughout</td><td><span class="who have">yours</span></td></tr>
+      <tr><td>Titanium anti-seize</td><td class="why">stem bolts</td><td><span class="who flag">check</span></td></tr>
+      <tr><td>SRAM DOT grease</td><td class="why">hose fittings</td><td><span class="who flag">check</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The Wera's range probably stops above the two smallest figures (1.1 and 1.6 N·m): those are "just snug" by hand. The 8 N·m hose nut needs a crowfoot on a torque wrench; the SRAM bleed kit includes one.</p>
+
+  <h2>Steps</h2>
+  <section class="step" id="s1">
+    <h3><span>01</span>Unpack and check the frame</h3>
+    <p class="meta"><b>Tools</b> isopropyl, rag, torch</p>
+    <ul>
+      <li>BB shell faces bare and square (Sklar chased and faced it), threads clean, head tube bores clean, no paint in the flat-mount bosses.</li>
+      <li>Thru-axles, seat collar and cable clips are in the box. The headset box should hold top cap, star nut, compression ring, dust cover, both cups and two crown races.</li>
+      <li>Dry-fit the bare seatpost to ~100 mm showing with the bottle cages bolted on. Runs freely: keep it full length. Catches: cut from the bottom.</li>
+      <li>No frame saver needed; the frame is ED coated.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> skipping the seatpost dry-fit and finding out with paste on it.</li>
+    </ul>
+  </section>
+  <section class="step" id="s2">
+    <h3><span>02</span>Headset cups, crown race, fork <span class="who shop" style="margin-left:8px">Guten Biken</span></h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=fhOkzE0dJjs">HHP-2 Bearing Cup Press</a> <span>· Park Tool · what the shop will do</span></p>
+    <p class="meta"><b>Tools</b> headset press, crown race setter &nbsp;·&nbsp; <b>Prep</b> grease on bearings and seats, steerer dry</p>
+    <ul>
+      <li>The one job that needs tools you don't have. Take frame, fork and headset in; ask for cups pressed and the race set.</li>
+      <li>Use the <b>1-1/8" (30 mm) crown race</b>. The 1-1/2" one in the box is for other forks.</li>
+      <li>Stack, bottom up: crown race, lower bearing, frame, upper bearing, compression ring, dust cover, spacers, stem.</li>
+      <li>Do not have the steerer cut yet. That is step 16.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> the wrong crown race; grease on the steerer.</li>
+    </ul>
+  </section>
+  <section class="step" id="s3">
+    <h3><span>03</span>Bottom bracket</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=E0CDaxwbd5c">DUB Bottom Bracket and Crankset Installation</a> <span>· SRAM Tech · MTB crank shown; same DUB steps, your spacers differ</span></p>
+    <p class="meta"><b>Tools</b> BBT-79.3 + big torque wrench &nbsp;·&nbsp; <b>Torque</b> 50 N·m each cup &nbsp;·&nbsp; <b>Prep</b> grease threads and shell</p>
+    <ul>
+      <li>Clean the shell with isopropyl, grease the threads.</li>
+      <li>Take the outer spacers off the cups before threading them in.</li>
+      <li>Non-drive cup first, then the drive cup. <b>The drive-side cup is reverse threaded.</b></li>
+      <li>Then the outer spacers: <b>2.5 mm left, 5.5 mm right</b>.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> spacers on the wrong sides; turning the drive cup the usual way.</li>
+    </ul>
+  </section>
+  <section class="step" id="s4">
+    <h3><span>04</span>Crank</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=E0CDaxwbd5c">DUB Bottom Bracket and Crankset Installation</a> <span>· SRAM Tech · second half: crank and preload</span></p>
+    <p class="meta"><b>Tools</b> 8 mm hex socket, big torque wrench, rubber mallet, 2 mm hex (not ball-end) &nbsp;·&nbsp; <b>Torque</b> 54 N·m</p>
+    <ul>
+      <li>Grease the spindle. Keep the blue o-rings seated in the cups as it goes through.</li>
+      <li>Crank bolt to 54 N·m <b>first</b>. Then tap the drive-side arm with the mallet until seated.</li>
+      <li>Preload adjuster toward <b>+</b> until it stops. Tighten its 2 mm bolt until the edges touch, no further.</li>
+      <li>Rock the arms. Any play: pull the crank, wind the adjuster back, repeat.</li>
+      <li><b>Count the chainring teeth now.</b> 40 or 42T means 118 chain links.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> setting preload before the bolt is torqued.</li>
+    </ul>
+  </section>
+  <section class="step" id="s5">
+    <h3><span>05</span>Cassette and rotors</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=vfyGT7uQX4U">XD and XDR Driver Body Cassette Installation</a> <span>· SRAM Tech</span></p>
+    <p class="meta"><b>Tools</b> cassette tool, big torque wrench &nbsp;·&nbsp; <b>Torque</b> 40 N·m, all three &nbsp;·&nbsp; <b>Prep</b> grease XDR threads</p>
+    <ul>
+      <li>Grease the XDR driver threads, then thread the cassette on. Stiff after a few turns means cross-threaded; back it off.</li>
+      <li>Rotors: check the rotation arrow, lockring to 40 N·m and no more. Your cassette tool fits the Zipp lockrings.</li>
+      <li>Fingers and grease off the rotor faces. Wipe with isopropyl.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> dry driver threads; a rotor on backwards.</li>
+    </ul>
+  </section>
+  <section class="step" id="s6">
+    <h3><span>06</span>Tubeless tyres</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=t7My8B7JYhk">Zipp Hookless Wheel and Tubeless Tire Setup</a> <span>· SRAM Tech</span></p>
+    <p class="meta"><b>Tools</b> valve core tool, pump &nbsp;·&nbsp; <b>Limit</b> 3.0 bar / 44 psi, seating included &nbsp;·&nbsp; <b>Sealant</b> 60–80 ml per tyre</p>
+    <ul>
+      <li>Rim tape is fitted. Valve nut finger tight, no tool. If no valves came with the wheels, get 60 mm ones.</li>
+      <li>Core out. First bead on starting opposite the valve, both beads into the centre channel, second bead on finishing at the valve.</li>
+      <li>Inflate until the beads pop, deflate, sealant in through the valve, core back in, inflate.</li>
+      <li>Check rotation arrows. No metal tyre levers on these rims.</li>
+      <li>If you fit the 50s: measure them mounted. Only ~2 mm spare against the frame's 52.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> going over 3 bar to make it pop. This rim is hookless; that is the hard limit.</li>
+    </ul>
+  </section>
+  <section class="step" id="s7">
+    <h3><span>07</span>Front wheel in</h3>
+    <p class="meta"><b>Torque</b> 8–10 N·m, or what the axle says &nbsp;·&nbsp; <b>Prep</b> grease axle threads</p>
+    <ul>
+      <li>Front only. The rear goes in during the derailleur step and has to stay loose there.</li>
+      <li>Leave the pad spacers in the calipers until a rotor is between the pads.</li>
+    </ul>
+  </section>
+  <section class="step" id="s8">
+    <h3><span>08</span>Stem, bar, levers</h3>
+    <p class="meta"><b>Tools</b> Wera, T25, 5 mm hex &nbsp;·&nbsp; <b>Torque</b> stem 5 N·m, levers 6 N·m &nbsp;·&nbsp; <b>Prep</b> friction paste on bar and lever clamps, steerer dry</p>
+    <ul>
+      <li>Stem goes on the <b>uncut</b> steerer, flipped down for −17°. Planned spacers below, the rest above for now.</li>
+      <li>The stem bolts are titanium: anti-seize on their threads. Steerer and clamp surfaces clean and dry.</li>
+      <li>Bar: friction paste in the clamp. Faceplate bolts one turn at a time in a cross, equal gap top and bottom.</li>
+      <li>Levers: friction paste under the clamps, 6 N·m. Bike level; set the middle hash mark on the outside of the hood parallel to the ground.</li>
+      <li>Lean on the hoods before going further. Any movement: back off two turns, re-torque.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> no paste under the lever clamps; uneven faceplate gap.</li>
+    </ul>
+  </section>
+  <section class="step" id="s9">
+    <h3><span>09</span>Pair the AXS parts</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=MMWFsri5X5M">SRAM XPLR AXS System Installation</a> <span>· SRAM Tech · the whole groupset, pairing included</span></p>
+    <p class="meta"><b>Tools</b> charged battery, phone with the SRAM AXS app</p>
+    <ul>
+      <li>Charge the battery first. Green light is full.</li>
+      <li>Derailleur: hold its AXS button until the green light blinks slowly. Each shifter: hold its button until it blinks fast. Press the derailleur button once to finish.</li>
+      <li>Add everything in the app and take the firmware updates.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> the 30-second window running out with only one shifter paired.</li>
+    </ul>
+  </section>
+  <section class="step" id="s10">
+    <h3><span>10</span>Rear derailleur and chain</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=MMWFsri5X5M">SRAM XPLR AXS System Installation</a> <span>· SRAM Tech · the main one; watch it through first</span><br><a href="https://www.youtube.com/watch?v=6moO0Y3E14Q">AXS Chain PowerLock Install</a> <span>· SRAM Road</span><br><a href="https://www.youtube.com/watch?v=Ea7BHycqGzg">XPLR AXS: Install Your Rear Wheel</a> <span>· SRAM</span><br><a href="https://www.youtube.com/watch?v=BD3sinuZgk4">XPLR AXS: Derailleur Reset With Axle</a> <span>· SRAM · if the marks don't line up</span></p>
+    <p class="meta"><b>Tools</b> 8 mm hex socket, big torque wrench, chain tool &nbsp;·&nbsp; <b>Torque</b> mount bolt 35 N·m, rear axle 8–10 N·m &nbsp;·&nbsp; <b>Chain</b> 118 links</p>
+    <ul>
+      <li><b>Chain: cut to 118 links</b> for a 40 or 42T ring, breaking at an inner link. If a 114-link chain came, it is too short — stop and swap it.</li>
+      <li>Cage to <b>Setup Mode</b> (gear icon). Shift to the setup cog: fully outboard, then seven shifts in, to the <b>21T</b>.</li>
+      <li>If a UDH hanger is fitted, remove it. Its bolt is <b>left-hand threaded</b>.</li>
+      <li>Knurled ring clockwise against its stop. Grease the mount bolt. Derailleur on, bolt snug, then <b>back off one full turn</b>.</li>
+      <li>Cage to Open Mode. Rear wheel in, axle snug, then <b>back off one full turn</b>.</li>
+      <li>Chain onto the 21T and through the pulleys. PowerLock arrow in the direction of travel. Cage back to Setup Mode — it is sprung, mind your fingers. Click the link shut.</li>
+      <li>Pull the lower cage back, turn the crank twice, and while still pulling tighten the mount bolt to <b>35 N·m</b>.</li>
+      <li>Marks on the ring and mount line up? Then axle to torque, cage to Ride Mode. If not, loosen a turn and redo.</li>
+      <li>Fine tune with MicroAdjust: hold the shifter's AXS button and tap the paddle.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> forgetting either "back off one turn"; torquing the mount bolt without pulling the cage back.</li>
+    </ul>
+  </section>
+  <section class="step" id="s11">
+    <h3><span>11</span>Calipers</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=6_T9lAufgUo">Flat Mount Disc Brake Installation</a> <span>· SRAM Tech</span><br><a href="https://www.youtube.com/watch?v=3tJNJDibEkA">Road AXS: Center Brake Calipers</a> <span>· SRAM</span></p>
+    <p class="meta"><b>Tools</b> Wera, T25 &nbsp;·&nbsp; <b>Torque</b> 5 N·m &nbsp;·&nbsp; <b>Bolts</b> 17 mm for the 10 mm bosses</p>
+    <ul>
+      <li>Check the bolt length before anything: the 10 mm bosses want 17 mm bolts, front and rear.</li>
+      <li>Pad spacer out, caliper on loosely. Squeeze the lever lightly a few times, hold it, snug the bolts. Pads even on both sides? Squeeze, hold, 5 N·m.</li>
+      <li>Rubbing: loosen, re-centre, repeat.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> pulling a lever with no rotor or spacer between the pads.</li>
+    </ul>
+  </section>
+  <section class="step" id="s12">
+    <h3><span>12</span>Hoses: route, shorten, bleed</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=yrcZV2XNEqQ">eTap AXS HRD Hose Shortening Procedure</a> <span>· SRAM Tech · older levers; same barb and olive</span><br><a href="https://www.youtube.com/watch?v=wJI5SEIc5-o">Road AXS and eTap AXS HRD Brake Bleed Procedure</a> <span>· SRAM Tech · follow the threaded-port part for Rival</span></p>
+    <p class="meta"><b>Tools</b> hose cutter, DOT bleed kit, T8, T10, 2.5 mm hex, 8 mm crowfoot, 10 mm spanner &nbsp;·&nbsp; <b>Torque</b> compression nut 8 N·m, bleed screws 1.6 N·m, pad bolt 1.1 N·m</p>
+    <ul>
+      <li>Clip the hoses into the guides and turn the bar lock to lock. <b>If the lengths are fine and the levers are firm, stop here.</b> No cut, no bleed.</li>
+      <li>Cutting: only at an end with a compression nut, never at a crimped one. Each cut needs a <b>new SRAM barb and red olive</b> (kit 11.5018.061.000) — look in the groupset box for spares first.</li>
+      <li>New barb in with the T8 until flush. Red olive on <b>counter-clockwise</b>. DOT grease on olive and nut, hose pushed home, nut to 8 N·m.</li>
+      <li>Bleed: pads out, bleed block in. The Rival caliper has a plain threaded T10 bleed screw, so both syringes thread straight in; the Bleeding Edge adapter in the kit stays in the bag.</li>
+      <li>Lever syringe ¾ full, caliper syringe nearly empty. Push from the lever down, pull back at the lever. <b>Never push from the caliper syringe.</b></li>
+      <li>Close the caliper first, then work the lever, then close the lever. Rinse both with water. Pads and e-clip back in, re-centre the caliper.</li>
+      <li>DOT strips paint. Towel under every joint, water on any spill at once, gloves and glasses.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> reusing the old barb and olive; DOT on the pads (they are then scrap).</li>
+    </ul>
+  </section>
+  <section class="step" id="s13">
+    <h3><span>13</span>Seatpost and saddle</h3>
+    <p class="meta"><b>Torque</b> collar 4–6 N·m, saddle bolts 7 N·m &nbsp;·&nbsp; <b>Prep</b> friction paste, no grease</p>
+    <ul>
+      <li>Friction paste on the post and in the seat tube. Collar from 4 N·m up, only as far as it takes to hold.</li>
+      <li>Saddle bolts alternately, a bit at a time, to 7 N·m.</li>
+      <li>Saddle top 700 mm from the BB along the seat tube, ~100 mm of post showing.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> grease on a carbon post.</li>
+    </ul>
+  </section>
+  <section class="step" id="s14">
+    <h3><span>14</span>Pedals</h3>
+    <p class="meta"><b>Tools</b> 8 mm hex socket &nbsp;·&nbsp; <b>Torque</b> 35–55 N·m &nbsp;·&nbsp; <b>Prep</b> grease threads</p>
+    <ul>
+      <li>Grease the threads, washer between pedal and crank arm. <b>Left pedal is reverse threaded.</b></li>
+    </ul>
+  </section>
+  <section class="step" id="s15">
+    <h3><span>15</span>Fit check before the cut</h3>
+    <ul>
+      <li>Set the saddle and spacers on the uncut steerer and sit on it. Compare with the <a href="sklar.html">dial-in page</a>.</li>
+      <li>A slammed −17° stem has nowhere lower to go, and uncut steerer is the only way back up. Decide the tallest stack you might still want.</li>
+    </ul>
+  </section>
+  <section class="step" id="s16">
+    <h3><span>16</span>Cut the steerer, set the star nut</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=gI6PabGc6EM">How To Cut Down A Bike Steerer Tube</a> <span>· BikeRadar</span><br><a href="https://www.youtube.com/watch?v=c_-ikObUv5A">Installing a Star Nut in a Threadless Headset</a> <span>· Park Tool</span></p>
+    <p class="meta"><b>Tools</b> saw guide, hacksaw, files, star-nut setter &nbsp;·&nbsp; <b>Torque</b> top cap 2–3 N·m, stem 5 N·m</p>
+    <ul>
+      <li>Leave <b>10–20 mm of spacers above the stem</b>. With everything assembled, mark the steerer at the top of the top spacer, then cut 3 mm below the mark.</li>
+      <li>File the end flat, deburr inside, bevel outside.</li>
+      <li>Star nut driven straight, about 15 mm below the top. It does not come back out.</li>
+      <li>Preload: stem bolts loose, top cap until play just disappears, stem straight, then stem bolts to 5 N·m. The top cap only sets preload.</li>
+      <li>Guten Biken can do this too, but only after step 15.</li>
+      <li class="oops"><b class="flag">Easy to get wrong:</b> cutting before the fit is settled; marking without the top spacer on.</li>
+    </ul>
+  </section>
+  <section class="step" id="s17">
+    <h3><span>17</span>Bar tape</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=QSGjPTezjss">How To Wrap Handlebar Tape On A Drop Bar Bike</a> <span>· GCN Tech</span></p>
+    <ul>
+      <li>Last. Only after the hoses are final, the levers are where you want them and nothing slips.</li>
+      <li>Tape the hoses into the bar grooves first.</li>
+    </ul>
+  </section>
+  <section class="step" id="s18">
+    <h3><span>18</span>Final check and bed-in</h3>
+    <p class="vid"><a href="https://www.youtube.com/watch?v=3qnjqOicQN4">Road AXS: Bed-in Disc Brakes</a> <span>· SRAM</span></p>
+    <ul>
+      <li>Go down the torque table once with the wrench.</li>
+      <li>Headset play (front brake on, rock the bike), crank play, both axles, calipers centred, levers firm, all 13 cogs, PowerLock shut, tyres under 3 bar, nothing touching the tyre at full lock.</li>
+      <li>Bed in the brakes: about 20 firm stops from moderate speed to walking pace, then about 10 harder ones from faster. Seated, no lock-ups. Let them cool.</li>
+      <li>After the first ride: re-check stem, bar, seat collar, crank preload and sealant.</li>
+    </ul>
+  </section>
+
+  <h2>Torque table</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Fastener</th><th>N·m</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>DUB BSA cups</td><td class="num">50</td><td class="why">grease; drive side reverse thread</td></tr>
+      <tr><td>Crank bolt</td><td class="num">54</td><td class="why">grease spindle</td></tr>
+      <tr><td>XDR cassette</td><td class="num">40</td><td class="why">grease driver threads</td></tr>
+      <tr><td>Rotor lockrings</td><td class="num">40</td><td class="why">do not exceed</td></tr>
+      <tr><td>Derailleur mount bolt</td><td class="num">35</td><td class="why">grease; cage pulled back</td></tr>
+      <tr><td>Thru-axles</td><td class="num">8–10</td><td class="why">grease; or as etched on the axle</td></tr>
+      <tr><td>Pedals</td><td class="num">35–55</td><td class="why">grease; left is reverse thread</td></tr>
+      <tr><td>Hose compression nut</td><td class="num">8</td><td class="why">DOT grease</td></tr>
+      <tr><td>Saddle clamp bolts</td><td class="num">7</td><td class="why">alternate</td></tr>
+      <tr><td>Lever clamps</td><td class="num">6</td><td class="why">friction paste</td></tr>
+      <tr><td>Stem, steerer clamp and faceplate</td><td class="num">5</td><td class="why">Ti anti-seize on bolts</td></tr>
+      <tr><td>Caliper bolts</td><td class="num">5</td><td class="why">lever held</td></tr>
+      <tr><td>Seat collar</td><td class="num">4–6</td><td class="why">friction paste; start low</td></tr>
+      <tr><td>Top cap</td><td class="num">2–3</td><td class="why">preload only</td></tr>
+      <tr><td>Bleed screws</td><td class="num">1.6</td><td class="why">T10</td></tr>
+      <tr><td>Pad retainer bolt</td><td class="num">1.1</td><td class="why">2.5 mm hex</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Still unknown</h2>
+  <ul>
+    <li><b>Hose lengths.</b> Whether any cut and bleed is needed at all, and whether spare barbs and olives are in the groupset box.</li>
+    <li><b>Chainring size and chain length</b> as shipped. Count both.</li>
+    <li><b>Caliper bolt lengths</b> in the box; 17 mm is what the frame needs.</li>
+    <li><b>Pedal torque</b> is Shimano's figure read second-hand; SRAM's default for the crank is 54 N·m.</li>
+    <li><b>Zipp's stem chart</b> prints 5 and 6 N·m without saying which applies; 5 is inside Sklar's range too.</li>
+  </ul>
+
+  <p class="note"><b>Videos</b> are mostly SRAM's own channels; titles and channels were checked on 2 Dec 2026, the footage was not watched. Where a video and the manual disagree, the manual's figure wins.</p>
+  <p class="note"><b>Sources.</b> Every figure here is cited in <a href="research/build-steps.md">the build-steps research</a>, to SRAM's AXS, brake and chain manuals, Zipp's wheel, stem and seatpost manuals, Sklar's torque chart and Park Tool. Parts and what was ordered: <a href="index.html">the build page</a>.</p>
+</div>
+</body>
+</html>

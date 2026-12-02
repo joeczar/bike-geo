@@ -1,10 +1,16 @@
 # CLAUDE.md
 
 Static tools comparing gravel/bikepacking framesets by **where they put the
-rider**. Four pages, no build step, no dependencies:
+rider**. Five pages, no build step, no dependencies:
 
 - **`index.html`** — the build (Oct 2026): the parts list for Joe's SuperSomething
   M-L, the site's landing page. See *The SuperSomething dial-in page* below.
+- **`build.html`** — the assembly steps (Dec 2026): tools, order, torque for
+  every step of the M-L build. Static, no script. A summary of
+  `research/build-steps.md`, which holds the citations — change a figure there
+  first, then the page. The tool table's status column (yours / arriving /
+  Guten Biken) is Joe's own account, Dec 2026; headset cups and crown race are a
+  shop job because he has no press.
 - **`sklar.html`** — the SuperSomething dial-in, the Tutto against the Sklar.
 - **`shortlist.html`** — the shortlist (was `index.html` until Oct 2026). One shared cockpit fitted to every frame, so
   the numbers isolate the frame. Frame data is the `BIKES` array in the inline
@@ -12,9 +18,10 @@ rider**. Four pages, no build step, no dependencies:
 - **`terrel.html`** — the Terrel dial-in, the template the SuperSomething page was
   copied from; Terrel since ruled out, page kept. See *The dial-in page* below.
 
-Every page carries the same top nav (`.sitenav`: Build · Dial-in · Shortlist,
+Every page carries the same top nav (`.sitenav`: Build · Steps · Dial-in · Shortlist,
 `aria-current` on the current one). Terrel is deliberately not in it; it is
-reachable by URL. Adding a page means adding it to the nav on all four.
+reachable by URL. Adding a page means adding it to the nav on all five, and
+to the cache headers in `vercel.json`.
 
 Read this before changing the model. Several things here were arrived at by
 correcting mistakes, and they are easy to reintroduce.
