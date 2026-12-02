@@ -469,8 +469,12 @@ model, same solves, so **a geometry or model fix now goes in three files**.
 - Reviews are summarised on the page (Radavist V2 Jul 2026, Bikepacking.com and
   Radavist V1 2023). Every reviewer fitted a shorter stem than stock.
 - **`index.html`** (Oct 2026, first written as `sklar-build.html`) is the parts
-  list for the M-L build and the landing page. Static, no script. Every row links bike24.de or Sklar;
-  prices are bike24's as read 18 Oct 2026 and the page says so. It is a summary
+  list for the M-L build and the landing page. Static, no script. **Everything
+  was ordered by 2 Dec 2026**: frameset + Sklar headset from Sklar (BB shell
+  chased and faced by them), the rest from **bike-discount.de**, invoice 30 Nov
+  2026 — not bike24. The *Ordered* rows are prices as paid and carry no links;
+  rows still linking bike24 are its 18 Oct 2026 prices. The invoice PDF stays
+  out of the repo (home address). Rotors come in bike-discount's groupset, so they are not a separate line. It is a summary
   of `research/build-list.md`, `research/zipp-303-xplr-s-sklar.md` and
   `research/zipp-sc-sl-seatpost-sklar.md`, which hold the citations — change a
   part there first, then the page, and keep the totals summing.

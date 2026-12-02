@@ -4,6 +4,38 @@ Researched 18 Oct 2026. All sources accessed 18 Oct 2026. Facts come from sklarb
 
 Already in the basket (not repeated below): Zipp SC SL stem 80 / -17°, Rival XPLR AXS 1x13 E1 groupset (10-46, 114 links, 165 mm), Zipp 303 XPLR S (XDR, centrelock, 12x100/12x142), Zipp SC SL 27.2 post 20 mm offset, Zipp SC SL 70 XPLR 40 cm bar. Wheel and tyre background: `research/zipp-303-xplr-s-sklar.md`.
 
+## Ordered (recorded 2 Dec 2026)
+
+Everything is ordered. The sections below are the October research, kept as the reasoning; this section is what was actually bought.
+
+**Sklar** — SuperSomething V2 frameset, M-L, with the **Sklar headset** (so the Cane Creek parts in §7 were not bought). Sklar are **chasing and facing the BB shell** before it ships. Price and order date not recorded here.
+
+**bike-discount.de** (H&S Bike-Discount) — invoice dated 30 Nov 2026, paid by PayPal, shipped DPD. Not bike24, so the links below are not where it was bought. Prices as paid, incl. MwSt. The invoice PDF is kept outside the repo (it carries a home address).
+
+| Item | Paid |
+|---|---|
+| Zipp 303 XPLR S B1 CL wheelset, SRAM XDR | 833,12 € |
+| SRAM Rival E1 XPLR Wide AXS 13-speed groupset | 959,99 € |
+| SRAM DUB BSA 68 Road Wide BB | 26,99 € |
+| Zipp Service Course SL 17° stem | 67,49 € |
+| Zipp Service Course SL-70 XPLR bar | 71,99 € |
+| Zipp Service Course SL seatpost | 107,99 € |
+| Zipp Goodyear XPLR Inter 45 mm, set of 2 | 89,99 € |
+| Zipp Goodyear XPLR Inter 50 mm, set of 2 | 89,99 € |
+| milKit tubeless sealant | 19,49 € |
+| Zipp Service Course CX bar tape | 14,39 € |
+| Shimano XT PD-M8100 pedals | 71,24 € |
+| Radon carbon spacer set 1-1/8" (3 / 5 / 10 / 15 / 20 mm) | 9,89 € |
+| **Build parts** | **2.362,56 €** |
+| Park Tool PCS-9.3 workstand | 196,99 € |
+| **Invoice total** | **2.559,55 €** |
+
+**Not on the invoice, check on arrival:**
+
+- **Rotors: included.** Not a separate invoice line because bike-discount's groupset includes them (Joe, 2 Dec 2026), unlike bike24's (§2). Nothing to buy.
+- **Chain length, crank length, stem length, bar width.** The invoice prints none of them. The plan was 126 links (118 needed, §8), 165 mm, 80 mm, 40 cm.
+- **Top cap and star nut.** Not bought separately; whether the Sklar headset includes them is unverified.
+
 ## Missing items
 
 | Item | Why | bike24 link | Price |
